@@ -57,8 +57,6 @@ Two self-contained analytical pipelines built for a Vanguard Financial Advisor S
 vangaurd/
 ├── di_email_ab_experiment/    # 9:30am case study: DI email A/B experiment
 ├── fund_sales_intelligence/   # 2:00pm case study: mutual fund sales intelligence
-├── ab_testing/                # Reference: A/B testing framework
-├── de_template/               # Reference: data engineering template
 ├── data/                      # Shared staging area
 └── outputs/                   # Shared output aggregation
 ```
