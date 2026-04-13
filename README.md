@@ -10,7 +10,6 @@ Two self-contained analytical pipelines built for a Vanguard Financial Advisor S
 |---------|------|-------------|
 | [Direct Indexing Email A/B Experiment](di_email_ab_experiment/README.md) | 9:30am | 10-15 min presentation |
 | [Mutual Fund Sales Flow Intelligence](fund_sales_intelligence/README.md) | 2:00pm | 15-20 min presentation |
-| [E15 Mobile Game Delivery Analysis](e15_delivery/README.md) | Tertiary | PowerPoint report |
 
 ---
 
@@ -42,17 +41,6 @@ Two self-contained analytical pipelines built for a Vanguard Financial Advisor S
 
 ---
 
-## [E15 Mobile Game Delivery Analysis](e15_delivery/README.md)
-
-**Business question:** What does delivery performance look like across game phases, item buckets, vendors, and time for the E15 mobile game?
-
-**Dataset:** Mobile game delivery records (28K raw rows) covering demand, fulfillment, and vendor performance dimensions.
-
-**Pipeline:** raw CSV -> bronze -> silver -> gold (KPI tables by phase, section, vendor, item bucket, time trend) -> PowerPoint deck.
-
-**Key outputs:** 5 analysis figures, `E15_Mobile_Delivery_Analysis.pptx`.
-
----
 
 ## Reference Assets
 
@@ -69,7 +57,6 @@ Two self-contained analytical pipelines built for a Vanguard Financial Advisor S
 vangaurd/
 ├── di_email_ab_experiment/    # 9:30am case study: DI email A/B experiment
 ├── fund_sales_intelligence/   # 2:00pm case study: mutual fund sales intelligence
-├── e15_delivery/              # Tertiary: mobile game delivery analysis
 ├── ab_testing/                # Reference: A/B testing framework
 ├── de_template/               # Reference: data engineering template
 ├── data/                      # Shared staging area
