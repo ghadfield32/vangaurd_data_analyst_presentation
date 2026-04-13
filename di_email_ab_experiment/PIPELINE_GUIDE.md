@@ -439,7 +439,7 @@ Outputs produced:
 - `outputs/figures/04_data_quality.png` — Bar chart of 10 data quality findings (execution + design issues).
 - `outputs/figures/05_segment_enrollment.png` — Three-panel: AUM balance quartile, advisor tenure quartile, gender (A vs B).
 - `outputs/figures/06_bonus_findings.png` — Three-panel: time to enrollment (A:71d, B:37d), 100% retention, bounce rates.
-- `outputs/reports/di_email_ab_readout.pptx` — 15-slide PowerPoint deck (9 main + 6 appendix), 914 KB.
+- `outputs/reports/di_email_ab_readout.pptx` — 15-slide PowerPoint deck (9 main + 6 appendix), 915 KB.
 
 Speaker notes script: `docs/presentation/PRESENTATION_SPEAKER_NOTES.md` — full spoken script for all 15 deck sections (9 main slides + 6 appendix slides). Each section has two parts: **SPEAK** (verbatim script to say aloud) and **NOTES** (background detail for answering follow-up questions). It includes the KPI reference card, plain-English translation guide, timing guide, and one-sentence anchor per slide. Slides are numbered starting from Slide 1. Use this as the rehearsal reference.
 
@@ -474,7 +474,7 @@ Recommended slide order (matches assignment questions, 1-indexed):
 9. Recommendation and next steps.
 
 Current artifact audit (2026-04-13):
-- `outputs/reports/di_email_ab_readout.pptx` on disk is 914 KB and contains 15 slides with 15 notes pages.
+- `outputs/reports/di_email_ab_readout.pptx` on disk is 915 KB and contains 15 slides with 15 notes pages.
 - Appendix B updated to 3-panel segment figure (balance + tenure + gender).
 - All figures generated directly from gold parquet files — no manual steps.
 - All Appendix D file references verified to exist on disk.
@@ -911,4 +911,24 @@ Completed on 2026-04-13 (presentation final-polish pass — round 10, transition
 - Verification greps (all zero hits in deck/docs): "Read it top to bottom", "silent filtering", "covariate-adjusted model", "duckb". New phrases present as expected ("Exposure window: July 30", "stronger performer in the observed", "no real difference in who starts", "stratif[y/ied]").
 - `di_email_ab_readout.pptx` regenerated: 914 KB, 15 slides.
 
-**Pipeline is COMPLETE. All stages 1–7 verified. Presentation fully polished (2026-04-13, round 10). 15 slides (9 main + 6 appendix).**
+Completed on 2026-04-13 (presentation final-polish pass — round 11, strict-window sensitivity check + Call Count reframe):
+- Added `compute_kpi2_strict_window_sensitivity(ab_pop)` helper to [outputs/reports/build_report.py](outputs/reports/build_report.py) right after the gold-table loads. Reads `first_enrollment_dt` / `campaign_label` from `ab_population.parquet`, caps enrollments at `2020-08-29 23:59:59`, and recomputes the Email A vs. Email B KPI 2 rate, absolute lift, relative multiplier, and p-value. Uses `scipy.stats.fisher_exact` when any contingency cell has fewer than 5 rows (small-count regime) and `statsmodels.stats.proportion.proportions_ztest` otherwise.
+- Result is computed live at build time and printed to stdout for quick verification: `A = 1/15,497 (0.0065%) | B = 9/21,799 (0.0413%) | diff = +0.0348 pp | rel = 6.4x | p = 0.0537 (fisher_exact)`. The numbers are then injected directly into the Slide 5 on-slide Key Findings box and NOTES section via an f-string against the returned dict, so the notes stay accurate if the underlying data ever changes.
+- Interpretation in the notes: direction and relative magnitude HOLD (Email B still ~6x higher than Email A). Statistical power weakens because only 10 total enrollments remain, so p rises to just above the conventional 0.05 threshold. That is a small-sample effect, not a reversal of the result.
+- Slide 5 SPEAK reframed per the audit: Call Count is no longer framed as "the experiment is broken." New wording: "Five of the six pre-email characteristics are well balanced. Call Count is the one exception. That does not change the fact that Email B performed better. It does mean I should be careful about claiming the email alone created the full lift, because Email B's group may have been more enrollment-ready to begin with." Post-Aug-29 activity reframed as a measurement-design question, not a validity failure: "August 29 is clearly the end of the send window, but the response window was not locked upfront. I treat that as a measurement-design question, not as evidence the result is wrong: I kept the observed readout as the primary answer and confirmed it with a strict-window sensitivity check."
+- Slide 5 Key Findings on-slide text box rewritten to match the new framing: 5-of-6 balanced (checkmark), Call Count as "one exception" with targeting-insight framing, and a dynamic strict-window sensitivity footer showing `~6x` and `p = 0.054`.
+- Slide 5 takeaway box tightened: "5 of 6 pre-email characteristics are well balanced. Call Count is the one exception -- Email B may have been more enrollment-ready to begin with, so I'm careful about claiming the email alone caused the full lift. Strict-window sensitivity check confirms direction holds."
+- Slide 5 Q&A NOTES expanded with four new "if asked" answers that directly address the interview challenge questions the audit flagged: (1) "Why didn't you just filter after August 29?" (2) "So is the test invalid because of Call Count?" (3) "Is the result invalid because of all this?" (4) Call Count as a targeting opportunity, separate from its role as a causal limitation.
+- Both PRESENTATION_SPEAKER_NOTES.md copies synced to match (docs → outputs/reports via `cp`). Real sensitivity numbers copied into the markdown file so the narrative is consistent even when reading the .md directly.
+- Verification: build prints the sensitivity result at each run; Slide 5 NOTES now contain the exact numbers (1/15,497, 9/21,799, +0.0348 pp, 6.4x, p = 0.0537, fisher_exact).
+- `di_email_ab_readout.pptx` regenerated: 915 KB, 15 slides.
+
+Completed on 2026-04-13 (presentation final-polish pass — round 12, targeted phrasing fixes):
+- Slide 1 SPEAK (and on-slide TOOLS & DELIVERABLE box): Tableau line now points to the actual dashboard folder — `outputs/final_send/campaign_readout/Direct Indexing Email Experiment Readout Dash.twb` — and mentions the five additional workbooks (Balance Diagnostics, Hypothesis Tests, Email A vs. Email B Funnel Performance, Data Quality Graph, APPENDIX Segment Performance) that are in the same folder. Audience can open the .twb files directly in Tableau or review them as a handoff artifact.
+- Slide 3 SPEAK: tightened the KPI 1 wording per user request — "Between the two email versions, there is no real difference in who starts the sign-up process -- it's in who enrolls." Closing line changed to "with some clear ways to improve this test next time so we can improve our confidence in the result" (less abstract "causal certainty" jargon).
+- Slide 4 SPEAK: reframed as "the main transformation I made to the data" rather than "why the comparison is Email A versus Email B only." No-email exclusion now flagged explicitly as a possible source-data issue to examine ("it was odd that the no-email advisors had opens, clicks, and web visits, so that is a possible data issue to examine at the source").
+- Slide 5 SPEAK: Call Count sentence smoothed toward audit-preferred phrasing — "So Email B is still the stronger observed performer, but I should be careful about claiming the email alone caused the full lift, because Email B's group may have been more enrollment-ready before the test even started." Rest of Slide 5 (sensitivity check, measurement-window framing) unchanged from round 11.
+- Both PRESENTATION_SPEAKER_NOTES.md files mirrored and re-synced (docs → outputs/reports via `cp`).
+- `di_email_ab_readout.pptx` regenerated: 915 KB, 15 slides.
+
+**Pipeline is COMPLETE. All stages 1–7 verified. Presentation fully polished (2026-04-13, round 12). 15 slides (9 main + 6 appendix).**

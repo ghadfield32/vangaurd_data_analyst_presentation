@@ -17,7 +17,7 @@ Before I get to the results, a quick orientation. Direct Indexing is a Vanguard 
 
 There are exactly two assignment questions: did the email affect whether advisors started the sign-up process, and did it affect whether they actually enrolled? Everything in the deck traces back to those two questions.
 
-I built this analysis in Python and Tableau -- pandas, scipy, matplotlib, python-pptx, DuckDB, and dbt for automated SQL testing. The case encouraged Python, R, or Tableau, so I used Python for a reproducible pipeline and Tableau for a dashboard the audience can explore during Q&A.
+I built this analysis in Python and Tableau -- pandas, scipy, matplotlib, python-pptx, DuckDB, and dbt for automated SQL testing. The case encouraged Python, R, or Tableau, so I used Python for a reproducible pipeline and Tableau for an interactive dashboard. The main Tableau workbook is at `outputs/final_send/campaign_readout/Direct Indexing Email Experiment Readout Dash.twb` -- you can open it directly in Tableau to explore any chart from this deck at whatever depth you want, and the folder also contains the individual balance, hypothesis, funnel, data-quality, and segment workbooks.
 
 With that context, I'll go straight to the headline result.
 
@@ -50,9 +50,9 @@ I'll start with the headline KPI answer.
 
 ### SPEAK (say aloud)
 
-Email B enrolled advisors at a higher rate than Email A -- 0.128% versus 0.039%. That is about a 0.09 percentage-point lift, and it is unlikely to be random noise. Between the two email versions, there is no real difference in who starts the sign-up process.
+Email B enrolled advisors at a higher rate than Email A -- 0.128% versus 0.039%. That is about a 0.09 percentage-point lift, and it is unlikely to be random noise. Between the two email versions, there is no real difference in who starts the sign-up process -- it's in who enrolls.
 
-So my recommendation is to use Email B for the next send. The observed difference is strong and statistically clear -- the remaining limitation is how confidently I can say the email alone caused it.
+So my recommendation is to use Email B for the next send. The observed difference is strong and statistically clear, with some clear ways to improve this test next time so we can improve our confidence in the result.
 
 Next, I'll show who is actually in the comparison and how I defined the two business KPIs.
 
@@ -83,7 +83,7 @@ Next, I'll show who is actually in the comparison and how I defined the two busi
 
 ### SPEAK (say aloud)
 
-This slide shows who is in the analysis, how I defined the two business KPIs, and why the core comparison is Email A versus Email B. The raw file included advisors assigned to Email A, Email B, and no email. For the winner question, I compare Email A versus Email B. I exclude the no-email group because it is not a reliable control in the source data. The two outcomes are simple: did the advisor start the DI sign-up process, and did they actually enroll? Once the analysis population is clear, the next question is how much I should trust the comparison.
+This slide shows who is in the analysis, how I defined the two business KPIs, and the main transformation I made to the data. The raw file included advisors assigned to Email A, Email B, and no email. For the main question, I compare Email A versus Email B. I exclude the no-email group because it's not needed for this comparison -- though it was odd that the no-email advisors had opens, clicks, and web visits, so that is a possible data issue to examine at the source. The two outcomes are simple: did the advisor start the DI sign-up process, and did they actually enroll? Once the analysis population is clear, the next question is how much I should trust the comparison.
 
 **Exposure window: July 30 - August 29, 2020 (30 days). KPI 2 currently counts first enrollments on or after July 30; future tests should pre-lock a response window.**
 
@@ -115,9 +115,9 @@ This slide shows who is in the analysis, how I defined the two business KPIs, an
 
 This slide is about how much I can trust the A versus B comparison. Before the email goes out, the two groups should already look similar on things that might affect enrollment later. I checked six of those: balance, tenure, age, logins, fund count, and call count.
 
-On five of the six, the groups are nearly identical. The exception is call count: Email A advisors averaged about 0.06 calls; Email B averaged 2.09. That is a very large balance gap. If more active callers are also more likely to enroll, some of Email B's advantage may reflect who landed in that group rather than the email itself. That limits how strongly I can say the email caused the lift. It does not change the fact that Email B performed better in the observed data.
+Five of the six pre-email characteristics are well balanced. Call Count is the one exception: Email A averages about 0.06 calls and Email B about 2.09. So Email B is still the stronger observed performer, but I should be careful about claiming the email alone caused the full lift, because Email B's group may have been more enrollment-ready before the test even started.
 
-I would also flag one measurement-design issue for the next test: the source data includes a lot of activity after the August 29 end date. That does not automatically make the result wrong -- it tells me the response window was not clearly locked upfront, which is something I would fix next time.
+I also found a measurement-design question: activity continues after the August 29 send window ends. August 29 is clearly the end of the send window, but the response window -- how long after the send I should keep counting activity -- was not locked upfront. I treat that as a measurement-design question, not as evidence the result is wrong: I kept the observed readout as the primary answer and confirmed it with a strict-window sensitivity check capping enrollments at August 29. Under that stricter view, Email B is still about six times higher than Email A, though with only ten enrollments left the p-value rises to just above 0.05 -- direction and relative magnitude hold, statistical power weakens.
 
 With that trust check in mind, here is where the difference actually shows up in the funnel.
 
@@ -137,13 +137,32 @@ With that trust check in mind, here is where the difference actually shows up in
 
 **Call count context:** Email A mean = 0.057 (most advisors made zero calls). Email B mean = 2.088 -- likely driven by a smaller number of very active callers. Exact ratio is 36.5x. The key question: is call activity a proxy for enrollment propensity? If yes, it confounds the result.
 
-**Measurement-window issue (secondary, not the primary concern):** KPI 2 is computed as `first_enrollment_dt >= 2020-07-30` with no upper cap (verified at `build_silver.py:118`). 17,500 opens, 10,322 clicks, 3,969 web visits, and 50 enrollments are recorded after August 29. These are kept in the source and documented in Appendix C -- not silently dropped. The fix for the next test is to lock a strict response window upfront and run a sensitivity view capped at Aug 29 to confirm the result holds.
+**Measurement-window issue (secondary, not the primary concern):** KPI 2 is computed as `first_enrollment_dt >= 2020-07-30` with no upper cap (verified at `build_silver.py:118`). 17,500 opens, 10,322 clicks, 3,969 web visits, and 50 enrollments are recorded after August 29 in the full advisor base; inside the A/B analysis population only, that is 24 post-window enrollments (5 from Email A, 19 from Email B). August 29 is clearly the end of the SEND window -- what is not clearly defined in the source data is the RESPONSE window (how long after the send activity should still count). I treat that as a measurement-design question, not as bad data.
+
+**Strict-window sensitivity check (computed live from `ab_population.parquet`):**
+Capping enrollments at 2020-08-29 23:59:59 gives:
+- Email A: **1 / 15,497 = 0.0065%**
+- Email B: **9 / 21,799 = 0.0413%**
+- Absolute diff = **+0.0348 pp**
+- Relative = **~6.4x** (Email B over Email A)
+- Test = **Fisher's exact** (small-count regime)
+- p-value = **0.0537**
+
+**Interpretation:** direction and relative magnitude HOLD -- Email B is still about six times higher than Email A under the strict window. Statistical power weakens because only 10 total enrollments remain; the p-value rises to just above the conventional 0.05 threshold. That is a small-sample effect, not a reversal of the result.
+
+**The right summary:** "The observed A vs. B direction is robust to the cutoff choice; the statistical strength of the enrollment KPI does depend on including the full uncapped window."
+
+**Call Count as a business insight (separate from its role as a causal limitation):** The gap suggests Email B's group is composed of more actively-engaged advisors. That could be a TARGETING opportunity -- Email B may perform especially well with more call-active advisors, and the next campaign could deliberately lean into that segment (see Appendix B for segment breakdowns). It is a targeting hypothesis, not a clean explanation of the email effect, because the imbalance exists whether or not the email is sent.
 
 **No-email group (secondary, not the primary concern):** 2,213 no-email advisors have open timestamps and 1,119 have click timestamps. This does not affect which email won -- it only affects whether the no-email group could serve as a baseline for "did the email do anything at all." For A vs. B the holdout is irrelevant.
 
 **If asked "Why not just adjust for call count and move on?":** Statistical adjustments after the fact can help a little, but they introduce assumptions and cannot fully recover from a randomization gap. The cleaner answer is to re-randomize -- or stratify on call activity -- so balance is verified before launch, not after. See Appendix F for what that redesign would look like.
 
-**If asked "Is the result invalid because of all this?":** No. Email B still performed better in the observed data. The call-count imbalance only limits how strongly I can say the email alone caused the lift.
+**If asked "Is the result invalid because of all this?":** No. Email B still performed better in the observed data, and the strict-window sensitivity check shows the same direction. The call-count imbalance only limits how strongly I can say the email alone caused the lift.
+
+**If asked "Why didn't you just filter after August 29?":** I could do that as a sensitivity check, and I did -- the numbers are in the strict-window sensitivity block above. I did not want to impose an arbitrary cutoff on the primary readout without first confirming that August 29 was supposed to be the response cutoff rather than just the send cutoff. The honest answer is: present the observed result, then show it holds under a strict cap, then flag the window-definition question to the business.
+
+**If asked "So is the test invalid because of Call Count?":** No. The observed A versus B difference is still real and statistically clear. Call Count mainly limits how strongly I can say the email alone caused the lift -- and it may also be a targeting insight about which advisor segment responds best to Email B.
 
 ---
 
