@@ -109,7 +109,7 @@ The anchor slide. Walk every KPI tile descriptively. Concentration is the story 
 ### WHAT TO SAY
 SHORT (30 sec): "Here is the headline picture in one slide. Firm X did about $5.7 billion in sales this quarter against a $137 billion market -- that is 4.12% overall share. The gap between those two numbers is roughly $131.7 billion of market activity that Firm X is not capturing. And the most important number on the slide is 72.7%: just 10 brokers hold 72.7% of that entire gap. So the opportunity is large, but the priority list is short."
 
-EXPANDED (60 sec): "Let me start with the headline picture. Firm X generated about $5.7 billion in quarterly sales in a market that totaled roughly $137.4 billion. That works out to 4.12% overall market share, which means the other $131.7 billion of the market is still not being captured. When you break it down by channel, IBD is slightly ahead at 4.45% share and Wirehouse is at 3.60% -- so IBD is doing a little better, but neither channel is strong in absolute terms. The most important point on this slide, though, is concentration. This is not a case where the opportunity is spread evenly everywhere. Just the top 10 brokers account for 72.7% of the entire gap -- that is roughly $95.8 billion of the $131.7 billion sitting inside 10 accounts. More than 80% of territories are still below 5% share. And there are 11 specific broker-territory combinations where Firm X sold zero even though there was meaningful market activity -- those 11 alone add up to about $585 million in open opportunity. So the takeaway from this slide is that the overall market is very large, but the short list of where to focus first is much smaller and much more manageable than you would expect."
+EXPANDED (60 sec): "Let me start with the headline picture. Firm X generated about $5.7 billion in quarterly sales in a market that totaled roughly $137.4 billion. That works out to 4.12% overall market share, which means the other $131.7 billion of the market is still not being captured. When you break it down by channel, IBD is slightly ahead at 4.45% share and Wirehouse is at 3.60% -- so IBD is doing a little better, but neither channel is strong in absolute terms. The most important point on this slide, though, is concentration. This is not a case where the opportunity is spread evenly everywhere. Just the top 10 brokers account for 72.7% of the entire gap -- that is roughly $95.7 billion of the $131.7 billion in uncaptured sales concentrated across 10 large broker platforms. More than 80% of territories are still below 5% share. And there are 11 specific broker-territory combinations where Firm X sold zero even though there was meaningful market activity -- those 11 alone add up to about $585 million in open opportunity. So the takeaway from this slide is that the overall market is very large, but the short list of where to focus first is much smaller and much more manageable than you would expect."
 
 ### KEY POINTS ON THIS SLIDE
   $5.66B — Firm X quarterly sales
@@ -117,13 +117,13 @@ EXPANDED (60 sec): "Let me start with the headline picture. Firm X generated abo
   $131.7B — open opportunity (the gap)
   4.12% — overall market share
   4.45% — IBD channel share | 3.60% — Wirehouse channel share
-  72.7% — share of gap held by top 10 brokers (10 accounts = $95.8B of $131.7B)
+  72.7% — share of gap held by top 10 brokers (10 broker platforms = $95.7B of $131.7B)
   >80% of territories below 5% share
   11 zero-sales targets | $585M combined open opportunity
 
 ### Q&A YOU MAY GET
 Q: What is open opportunity?
-A: The portion of total market sales that Firm X is not capturing. $131.7B = $137.4B total market minus $5.66B Firm X sales. It is the gap between what the market is buying and what Firm X is selling.
+A: The quarterly mutual fund market sales that Firm X is not capturing. $131.7B = $137.4B total market minus $5.66B Firm X sales. It is not cash sitting in accounts -- it is aggregated market flow across all advisors, territories, categories, and ZIPs under each broker for the quarter. Financial distribution is highly skewed, so a small number of large broker platforms can account for most of the total volume.
 
 Q: What is a zero-sales target?
 A: A specific broker plus territory combination where Firm X has zero quarterly sales even though the total market there exceeds $21.3M -- the top 10% threshold. These are active markets where Firm X is simply absent.
@@ -162,7 +162,7 @@ Deliver each finding conversationally. Findings 1 and 4 are the ones to slow dow
 
 ### KEY POINTS ON THIS SLIDE
   Finding 1 (Muni Bonds): $15.5B market, 0.54% share, near-zero in BOTH channels, at virtually every major broker
-  Finding 2 (Broker concentration): top 10 brokers = 72.7% of gap ($95.8B). Top 5 = 49.7% of Firm X's own sales
+  Finding 2 (Broker concentration): top 10 brokers = 72.7% of gap ($95.7B). Top 5 = 49.7% of Firm X's own sales
   Finding 3 (I50): worst IBD share at 2.02%, AND 4 of 11 zero-sales targets. Problems overlap in the same territory.
   Finding 4 (Channel averages): IBD 4.45% vs Wirehouse 3.60% overall. But Wirehouse leads in Small Value (+15.9 pp) and Mid-Cap (+7.6 pp)
   Finding 5 (Category spread): 40.9% share in Small Value vs 0.00% share in Foreign Large Growth. $15.5B Muni gap is the single biggest category opportunity.

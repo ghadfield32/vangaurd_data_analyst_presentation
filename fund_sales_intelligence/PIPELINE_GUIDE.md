@@ -799,6 +799,70 @@ Note: f-string bar labels (`f'${row["opportunity_gap"]/1e6:.1f}M'`) are not affe
 - `debug_pptx.py`: **0 issues** (`legend_app_e` on Slide 17 at T=5.00")
 - `generate_speaker_notes_md.py`: 17 `NOTES_*` constants extracted, both .md files updated
 
+---
+
+### Round 9 — Speaker Notes Overhaul + Legend Position Fix (2026-04-13)
+
+**Speaker notes rewrite (all 17 NOTES_* constants):**
+- All 17 WHAT TO SAY blocks replaced with conversational spoken-delivery prose.
+- All 17 TRANSITION blocks replaced with smooth interview-paced bridges.
+- All "OF 16" → "OF 17" in NOTES_* title lines.
+- Softened overclaims: "company-level product or platform issue" → "firm-level product or distribution question to validate"; "under-penetration" → "low share across most of the footprint"; "access issue" → "possible broker-platform access or availability issue"; "driven by product mix" → "appears to come from product mix more than broad channel weakness".
+- `replace_text_in_shape()` calls added in `update_slide_3`, `update_slide_5`, `update_slide_10` for deck-visible wording swaps.
+- `NOTES_APP_E`: added TRANSITION IN + TRANSITION OUT sections; removed duplicate TRANSITION.
+
+**Legend position fixes (5 slides):**
+- Root bug: `add_legend()` was idempotent (skip-if-exists). Added `_remove_shape()` helper; `add_legend()` now removes-and-recreates on every run so position changes take effect.
+- `legend_s3` (Slide 4 Findings): top_in 5.00 → **5.50** (SEVERE — content extended to ~5.42").
+- `legend_s11` (Slide 12 Recommendations): top_in 5.00 → **5.15**.
+- `legend_s12` (Slide 13 App A): top_in 5.00 → **5.15**.
+- `legend_s13` (Slide 14 App B): top_in 5.00 → **5.10**.
+- `legend_s14` (Slide 15 App C): top_in 5.00 → **5.20**.
+
+**Generator fix:** `generate_speaker_notes_md.py` hardcoded "16 slides" in header/footer → dynamic `slide_count = len(notes)` passed into `build_markdown()`.
+
+**Build result (exit code 0):**
+- `update_readout_deck.py`: all 17 slides processed, legends + notes applied.
+- `debug_pptx.py`: **0 issues**. All 5 modified legends confirmed at new positions (5.50/5.15/5.15/5.10/5.20).
+- `generate_speaker_notes_md.py`: 17 constants, header/footer both read "17 slides".
+- `PRESENTATION_SPEAKER_NOTES.md`: verified 72.7% present (10 occurrences); "company-level product or platform issue" = 0 matches; "under-penetration" = 0 matches.
+
+---
+
+### Round 10 — Number Audit + Precision Correction (2026-04-13)
+
+**Validated all key figures against DuckDB (`stg_transactions`):**
+
+| Metric | Notes said | Actual (exact) | Verdict |
+|---|---|---|---|
+| Total market | $137.4B | $137.3508B | ✓ rounds correctly |
+| Firm X sales | $5.66B | $5.6610B | ✓ |
+| Open opportunity | $131.7B | $131.6898B | ✓ rounds correctly |
+| Overall market share | 4.12% | 4.1215% | ✓ |
+| IBD channel share | 4.45% | 4.4532% | ✓ |
+| Wirehouse channel share | 3.60% | 3.6046% | ✓ |
+| Top 10 brokers % of gap | 72.7% | 72.6502% | ✓ rounds correctly |
+| **Top 10 brokers $ gap** | **$95.8B** | **$95.6729B = $95.7B** | **FIXED → $95.7B** |
+| 11 zero-sales targets | 11 | 11 (opp > $21.3M threshold) | ✓ confirmed |
+| $585M zero-sales opp | $585M | $584.98M | ✓ |
+| 4 of 11 targets in I50 | 4 | 4 | ✓ |
+| Top 5 categories % of gap | 47% | 47.27% | ✓ |
+| Top 10 ZIPs % of gap | 5.3% | 5.29% | ✓ |
+| Small Value share | 40.9% | 40.9% | ✓ |
+| Top 5 brokers % of Firm X sales | 49.7% | 49.73% | ✓ |
+
+**Corrections made in `update_readout_deck.py` `NOTES_S2`:**
+- `$95.8B` → `$95.7B` in EXPANDED WHAT TO SAY, KEY POINTS, and Slide 4 KEY POINTS (3 occurrences).
+- "sitting inside 10 accounts" → "in uncaptured sales concentrated across 10 large broker platforms" (audit language fix — these are distribution platforms, not bank accounts).
+- Q&A "What is open opportunity?" expanded: clarified it is aggregated quarterly market flow, not cash sitting in accounts; noted financial distribution is highly skewed.
+
+**Clarification for interview use:**
+> "The full open opportunity is $131.7B across the whole dataset. The top 10 brokers account for 72.7% of that — roughly $95.7B. These are large broker platforms aggregated across all advisors, territories, categories, and ZIPs for the quarter."
+
+**Build result (exit code 0):**
+- `update_readout_deck.py` + `generate_speaker_notes_md.py` both ran clean.
+- `grep "95\."` on both .md files: all 3 occurrences now read `$95.7B`.
+
 ### Canonical Output Files
 
 | File | Location | Purpose |
