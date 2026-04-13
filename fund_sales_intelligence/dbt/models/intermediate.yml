@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_territory_rank
+    description: "Territory-level performance ranked by opportunity gap and market share"
+    columns:
+      - name: territory
+        tests:
+          - not_null
+          - unique
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['IBD', 'Wirehouse']
+      - name: rank_by_gap
+        tests:
+          - not_null
+
+  - name: int_opportunity_scoring
+    description: "Broker+territory combinations with high gap and zero client sales"
+    columns:
+      - name: broker_name
+        tests:
+          - not_null
+      - name: territory
+        tests:
+          - not_null

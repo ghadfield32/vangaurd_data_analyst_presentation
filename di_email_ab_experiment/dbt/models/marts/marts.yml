@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: mart_campaign_readout
+    description: SQL-first A/B campaign readout for downstream Tableau or slide-table use.
+    columns:
+      - name: campaign_label
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments:
+                values: ["Email A", "Email B"]
+
+  - name: mart_data_quality_findings
+    description: Persisted quality findings for experiment and instrumentation review.
+    columns:
+      - name: finding_name
+        tests:
+          - not_null
+          - unique

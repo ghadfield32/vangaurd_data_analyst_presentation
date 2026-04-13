@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: silver_layer
+    description: Silver-layer Parquet outputs produced by the Python pipeline.
+    tables:
+      - name: transactions
+        description: "Silver-layer transactions with decoded names and derived metrics"
+        config:
+          external_location: "{{ var('silver_transactions_path') }}"
+        columns:
+          - name: broker_decoder
+            tests:
+              - not_null
+          - name: territory
+            tests:
+              - not_null
+          - name: channel
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ['IBD', 'Wirehouse']
+          - name: client
+            tests:
+              - not_null
+          - name: opportunity
+            tests:
+              - not_null
+
+      - name: broker_master
+        description: "One row per broker with aggregate sales metrics"
+        config:
+          external_location: "{{ var('silver_broker_master_path') }}"
+        columns:
+          - name: broker_decoder
+            tests:
+              - not_null
+              - unique

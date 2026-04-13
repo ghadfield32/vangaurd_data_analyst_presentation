@@ -1,0 +1,7 @@
+vanguard_case:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "data/gold/vanguard_case.duckdb"
+      threads: 4

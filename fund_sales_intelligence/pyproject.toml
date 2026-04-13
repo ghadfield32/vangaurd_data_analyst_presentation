@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fund-sales-intelligence"
+version = "0.1.0"
+description = "Reproducible analytics pipeline for Vanguard FAS mutual fund sales flow intelligence"
+readme = "PIPELINE_GUIDE.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "dbt-core>=1.11,<2.0",
+    "dbt-duckdb>=1.10,<2.0",
+    "duckdb>=1.5,<2.0",
+    "matplotlib>=3.9,<4.0",
+    "openpyxl>=3.1,<4.0",
+    "pandas>=3.0,<4.0",
+    "pyarrow>=23.0,<24.0",
+    "python-pptx>=0.6.23,<1.0",
+    "seaborn>=0.13,<1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0,<10.0",
+    "ruff>=0.15,<1.0",
+]
+
+[project.scripts]
+fund-sales-extract-raw = "fund_intelligence.pipelines.extract_raw:main"
+fund-sales-build-bronze = "fund_intelligence.pipelines.build_bronze:main"
+fund-sales-build-silver = "fund_intelligence.pipelines.build_silver:main"
+fund-sales-build-gold = "fund_intelligence.pipelines.build_gold:main"
+fund-sales-export-bi = "fund_intelligence.pipelines.export_bi_assets:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fund_intelligence"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q -s"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.uv]
+default-groups = ["dev"]

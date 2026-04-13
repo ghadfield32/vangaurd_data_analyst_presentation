@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: silver_layer
+    description: Silver-layer Parquet datasets produced by the Python pipeline and consumed by dbt.
+    tables:
+      - name: advisor_experiment_base
+        description: One-row-per-advisor analytical base from the silver layer.
+        config:
+          external_location: "{{ var('silver_advisor_base_path') }}"
+        columns:
+          - name: part_id
+            tests:
+              - not_null
+              - unique
+          - name: campaign_label
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ["Email A", "Email B", "Did not receive email"]
+          - name: analysis_population_ab_flag
+            tests:
+              - not_null
+
+      - name: web_events
+        description: Deduplicated silver-layer web events.
+        config:
+          external_location: "{{ var('silver_web_events_path') }}"
+        columns:
+          - name: part_id
+            tests:
+              - not_null

@@ -1,0 +1,22 @@
+name: "vanguard_case"
+version: "1.0.0"
+config-version: 2
+
+profile: "vanguard_case"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  vanguard_case:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+vars:
+  silver_advisor_base_path: "data/silver/advisor_experiment_base.parquet"
+  silver_web_events_path: "data/silver/web_events.parquet"

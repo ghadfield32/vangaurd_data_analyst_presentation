@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_ab_population
+    description: Email A and Email B advisors not already enrolled before the experiment.
+    columns:
+      - name: part_id
+        tests:
+          - not_null
+          - unique
+
+  - name: int_campaign_funnel
+    description: Campaign-level funnel summary prepared from the staged advisor base.
+    columns:
+      - name: campaign_label
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Email A", "Email B", "Did not receive email"]

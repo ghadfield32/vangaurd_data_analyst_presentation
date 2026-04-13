@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_advisor_experiment_base
+    description: Thin staging model over the silver advisor base; the only dbt layer that references raw dbt sources.
+    columns:
+      - name: part_id
+        tests:
+          - not_null
+          - unique
+      - name: campaign_label
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Email A", "Email B", "Did not receive email"]
+      - name: analysis_population_ab_flag
+        tests:
+          - not_null
+      - name: started_web_process_flag
+        tests:
+          - not_null
+
+  - name: stg_web_events
+    description: Thin staging model over the silver web-event dataset.
+    columns:
+      - name: part_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_advisor_experiment_base')
+                field: part_id

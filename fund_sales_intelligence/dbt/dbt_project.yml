@@ -1,0 +1,25 @@
+name: 'fund_sales_intelligence'
+version: '1.0.0'
+config-version: 2
+
+profile: 'fund_sales_intelligence'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  fund_sales_intelligence:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+vars:
+  silver_transactions_path: "data/silver/transactions.parquet"
+  silver_broker_master_path: "data/silver/broker_master.parquet"

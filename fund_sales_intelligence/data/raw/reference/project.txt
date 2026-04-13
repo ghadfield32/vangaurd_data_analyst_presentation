@@ -1,0 +1,311 @@
+# Mutual Fund Flow Analysis — Business Intelligence Case Study
+
+## Project Overview
+
+This project analyzes mutual fund sales performance across brokerages, geographies, territories, and fund categories in order to generate actionable business insights that can improve market share and increase fund flows.
+
+The analysis is designed to simulate a real-world Business Intelligence workflow, demonstrating the ability to:
+
+* understand structured financial data
+* apply appropriate analytical techniques
+* translate complex findings into clear business recommendations
+* present insights in an executive-ready format
+
+The final deliverable is a **15–20 minute presentation** that communicates key insights, supporting analysis, and strategic recommendations.
+
+---
+
+# Business Context
+
+Firm X is an asset manager whose primary business is providing asset management capabilities, mainly through mutual fund products.
+
+Firm X's sales team works with financial advisors at brokerage firms (intermediaries) located throughout:
+
+* Continental United States
+* Alaska
+* Puerto Rico
+* Hawaii
+
+The firm is seeking insights into how mutual fund sales vary across:
+
+* brokerages
+* geographic locations
+* sales territories
+* fund categories
+* client relationships
+
+The goal is to identify opportunities to increase sales flows and improve competitive positioning.
+
+---
+
+# Objective
+
+Analyze mutual fund sales performance across brokerages, territories, geographies, and fund categories to identify actionable insights that can help Firm X:
+
+* increase total fund flows
+* optimize sales territory strategy
+* improve client targeting
+* better align product distribution
+* increase market share
+
+The project will be evaluated based on:
+
+1. Ability to understand and structure the data
+2. Use of appropriate analytical methods
+3. Clarity of insights and recommendations
+4. Effectiveness of presentation storytelling
+
+---
+
+# Dataset Description
+
+The dataset contains mutual fund sales across multiple brokerage firms for a single quarter.
+
+Each record represents mutual fund sales activity at the intermediary (brokerage firm) level.
+
+## Variables
+
+### Brokerage Information
+
+**BROKER_DECODER**
+
+* Name of the brokerage firm where the fund was sold
+* Represents the intermediary firm
+
+**CITY_DECODER**
+
+* City where the brokerage firm is located
+
+**TERRITORY**
+
+* Sales territory responsible for the intermediary
+* Each territory is assigned to a specific salesperson
+* Prefix definitions:
+
+  * I = IBD channel (Independent Broker Dealer)
+  * W = Wirehouse channel
+
+---
+
+### Product Information
+
+**MS_CAT_DECODER**
+
+* Morningstar category of the mutual fund sold
+* Represents the type of investment product
+
+Examples may include:
+
+* Large Blend
+* Small Growth
+* Intermediate Bond
+* International Equity
+* Allocation funds
+
+---
+
+### Sales Metrics
+
+**CLIENT**
+
+* Amount of funds sold to Client X at a specific intermediary
+* Represents client-level sales volume
+
+**OPPORTUNITY_SALES**
+
+* Total amount of funds sold at the intermediary
+* Includes Client X sales plus all other client sales
+
+This allows measurement of:
+
+* share of wallet
+* penetration opportunities
+* client concentration
+* growth potential
+
+---
+
+# Files Provided
+
+The dataset is provided in four compressed files:
+
+* file1.zip
+* file2.zip
+* file3.zip
+* file4.zip
+
+Additionally, a decoder file is provided:
+
+**Decoder File**
+
+* decoder-file.xlsx
+* translates coded variables into readable labels
+
+---
+
+# Required Data Preparation
+
+Before analysis:
+
+1. Extract all ZIP files
+2. Combine the datasets into a unified dataset
+3. Join the decoder file to replace coded values with readable labels
+4. Validate schema consistency across all files
+5. Ensure data types are correctly assigned
+
+---
+
+# Analytical Questions
+
+The analysis should explore relationships across:
+
+### Brokerage performance
+
+Which brokerages generate the highest flows?
+
+### Geographic trends
+
+Which cities or regions show strong or weak sales performance?
+
+### Territory effectiveness
+
+Are certain sales territories outperforming others?
+
+### Product distribution
+
+Which Morningstar fund categories drive the most flows?
+
+### Client concentration
+
+How much of total sales come from Client X?
+
+Where are there opportunities to expand share?
+
+---
+
+# Suggested Analytical Approach
+
+### Data Engineering
+
+Combine and structure data into an analysis-ready format:
+
+raw → cleaned → aggregated → business metrics
+
+Examples:
+
+* total flows by territory
+* sales by brokerage
+* product mix distribution
+* client share ratios
+* geographic performance metrics
+
+---
+
+### Key Performance Indicators (KPIs)
+
+Suggested KPIs include:
+
+* Total Sales Volume
+* Client Sales Volume
+* Client Share of Wallet
+* Sales by Territory
+* Sales by Fund Category
+* Sales by Brokerage
+* Sales by Geography
+* Sales Concentration Risk
+* Opportunity Gap (total sales vs client sales)
+* Territory productivity
+
+---
+
+### Example Derived Metrics
+
+Client Penetration Rate:
+
+client_sales / opportunity_sales
+
+Opportunity Gap:
+
+opportunity_sales - client_sales
+
+Territory Market Share:
+
+territory_sales / total_sales
+
+Product Mix Distribution:
+
+category_sales / total_sales
+
+---
+
+# Deliverable
+
+Create a 15–20 minute presentation that:
+
+### clearly communicates insights
+
+### provides actionable recommendations
+
+### demonstrates structured thinking
+
+The presentation should walk through:
+
+1. business understanding
+2. analytical approach
+3. key findings
+4. strategic recommendations
+
+---
+
+# Recommended Presentation Structure
+
+## Slide 1 — Executive Summary
+
+Key insights and recommendations
+
+## Slide 2 — Business Context
+
+What problem we are solving
+
+## Slide 3 — Data Overview
+
+Dataset structure and definitions
+
+## Slide 4 — Sales Performance Analysis
+
+Brokerage and territory insights
+
+## Slide 5 — Product Mix Analysis
+
+Fund category insights
+
+## Slide 6 — Client Opportunity Analysis
+
+Share of wallet opportunities
+
+## Slide 7 — Strategic Recommendations
+
+Actions Firm X should take
+
+---
+
+# Evaluation Criteria
+
+Candidates will be assessed on:
+
+### Analytical thinking
+
+Ability to structure ambiguous business problems
+
+### Technical capability
+
+Proper use of analytical tools
+
+### Communication
+
+Clear explanation of complex findings
+
+### Business impact
+
+Ability to translate insights into strategy
+

@@ -1,0 +1,44 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Logs
+logs/
+
+# Generated outputs (figures, reports, tables)
+outputs/
+
+# Root-level shared data staging area — all generated/sensitive, not committed
+/data/
+
+# Sub-project data pipeline layers (applies to any data/ in repo)
+data/bronze/
+data/silver/
+data/gold/
+data/validation/
+data/raw/extracted/
+data/raw/workbook/
+data/raw/transactions/
+data/raw/decoder/
+
+# DuckDB databases (generated)
+*.duckdb
+*.duckdb.wal
+
+# Codex
+.codex
+
+# OS
+.DS_Store
+Thumbs.db

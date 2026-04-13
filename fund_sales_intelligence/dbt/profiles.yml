@@ -1,0 +1,7 @@
+fund_sales_intelligence:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "data/gold/fund_sales_intelligence.duckdb"
+      threads: 4
