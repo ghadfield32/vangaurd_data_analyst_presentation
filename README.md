@@ -42,15 +42,6 @@ Two self-contained analytical pipelines built for a Vanguard Financial Advisor S
 ---
 
 
-## Reference Assets
-
-| Folder | Purpose |
-|--------|---------|
-| `ab_testing/` | Statistical A/B testing reference implementations (not a deliverable) |
-| `de_template/` | Local-first data engineering template: Parquet -> Redpanda -> Flink -> Iceberg -> dbt (not a deliverable) |
-
----
-
 ## Repository Structure
 
 ```
